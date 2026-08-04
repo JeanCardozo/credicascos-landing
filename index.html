@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Credi Cascos — Cascos certificados a crédito en Ibagué | PSE · ADDI</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <meta name="description" content="Cascos certificados DOT en Ibagué. Compra online y paga con PSE, tarjeta, Nequi o crédito ADDI a cuotas. Envíos a todo Colombia. Dos sedes en Ibagué.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +13,7 @@
 <style>
   :root{
     --bg:#0b0b0d; --panel:#141419; --panel2:#1a1a21;
-    --ink:#f4f1ea; --muted:#8d8a94; --red:#e62014; --amber:#ffb300;
+    --ink:#f4f1ea; --muted:#a3a0ab; --red:#e62014; --redtext:#ff5a48; --amber:#ffb300;
     --line:rgba(244,241,234,.1); --line2:rgba(244,241,234,.22);
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -32,10 +33,10 @@
   .btn-red{background:var(--red);color:#fff}
   .btn-red:hover{background:#ff2b1f}
   .btn-ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--red);color:var(--red)}
+  .btn-ghost:hover{border-color:var(--redtext);color:var(--redtext)}
   .chip{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .6rem;border:1px solid var(--line2);color:var(--muted);cursor:pointer;transition:all .12s ease;background:transparent}
   .chip:hover{border-color:var(--ink);color:var(--ink)}
-  .chip.on{border-color:var(--red);color:#fff;background:rgba(230,32,20,.14)}
+  .chip.on{border-color:var(--redtext);color:#fff;background:rgba(230,32,20,.14)}
   .card{background:var(--panel);border:1px solid var(--line);transition:border-color .2s ease,transform .2s ease}
   .card:hover{border-color:var(--line2)}
   .tick{stroke-dasharray:60;stroke-dashoffset:60;animation:tick .5s .1s ease forwards}
@@ -49,7 +50,7 @@
   .modal.open{display:flex}
   .modal-backdrop{position:absolute;inset:0;background:rgba(6,6,8,.82);backdrop-filter:blur(6px)}
   .modal-box{position:relative;width:100%;max-width:64rem;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line2)}
-  .spin{width:2.6rem;height:2.6rem;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--red);animation:spin .8s linear infinite}
+  .spin{width:2.6rem;height:2.6rem;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--redtext);animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .toast{position:fixed;bottom:6.5rem;right:1.25rem;z-index:95;background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--red);padding:.9rem 1.2rem;transform:translateX(120%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   .toast.show{transform:none}
@@ -58,18 +59,18 @@
   .badge-rotate{animation:floaty 5s ease-in-out infinite}
   @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
   input,select{background:var(--bg);border:1px solid var(--line2);color:var(--ink);padding:.7rem .9rem;font-size:.95rem;width:100%;outline:none;transition:border-color .15s}
-  input:focus,select:focus{border-color:var(--red)}
+  input:focus,select:focus{border-color:var(--redtext)}
   label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.35rem}
   .pay-opt{border:1px solid var(--line2);padding:1rem;cursor:pointer;transition:all .15s ease;background:var(--bg)}
   .pay-opt:hover{border-color:var(--ink)}
-  .pay-opt.on{border-color:var(--red);background:rgba(230,32,20,.08)}
+  .pay-opt.on{border-color:var(--redtext);background:rgba(230,32,20,.08)}
   .bank{border:1px solid var(--line2);padding:.7rem .5rem;text-align:center;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);transition:all .12s;background:var(--bg)}
   .bank:hover{border-color:var(--ink);color:var(--ink)}
-  .bank.on{border-color:var(--red);color:#fff;background:rgba(230,32,20,.1)}
+  .bank.on{border-color:var(--redtext);color:#fff;background:rgba(230,32,20,.1)}
   .cat-card{display:block}
   .filter-btn{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1rem;border:1px solid var(--line2);color:var(--muted);cursor:pointer;background:transparent;transition:all .15s}
   .filter-btn:hover{color:var(--ink)}
-  .filter-btn.on{color:#fff;border-color:var(--red);background:rgba(230,32,20,.12)}
+  .filter-btn.on{color:#fff;border-color:var(--redtext);background:rgba(230,32,20,.12)}
 </style>
 </head>
 <body class="noise">
@@ -77,7 +78,7 @@
 <!-- ═══ NOTICE BAR ═══ -->
 <div class="hazard h-1.5 w-full"></div>
 <div class="border-b" style="border-color:var(--line);background:var(--panel)">
-  <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 mono text-[.66rem] tracking-[.14em] uppercase" style="color:var(--muted)">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 mono text-[.7rem] tracking-[.14em] uppercase" style="color:var(--muted)">
     <span>Envíos a todo Colombia</span><span style="color:var(--line2)">|</span>
     <span class="text-white">Paga con PSE, tarjeta, Nequi o crédito ADDI</span><span style="color:var(--line2)">|</span>
     <span>2 sedes en Ibagué</span>
@@ -87,8 +88,8 @@
 <!-- ═══ HEADER ═══ -->
 <header class="sticky top-0 z-50 border-b" style="border-color:var(--line);background:rgba(11,11,13,.88);backdrop-filter:blur(12px)">
   <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-    <a href="#" class="disp font-black text-2xl leading-none tracking-tight" style="color:var(--ink)">
-      CREDI<span style="color:var(--red)">CASCOS</span>
+    <a href="#" class="leading-none">
+      <img src="assets/img/logo.svg" alt="Credi Cascos" class="h-9 w-auto">
     </a>
     <nav class="hidden md:flex items-center gap-7 text-[.82rem] uppercase tracking-[.14em] mono" style="color:var(--muted)">
       <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
@@ -99,7 +100,7 @@
     <div class="flex items-center gap-2.5">
       <button onclick="openCheckout()" class="relative p-2.5 border" style="border-color:var(--line2)" aria-label="Carrito">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-        <span id="cartCount" class="absolute -top-1.5 -right-1.5 w-5 h-5 text-[.62rem] font-bold flex items-center justify-center" style="background:var(--red);color:#fff;display:none">0</span>
+        <span id="cartCount" class="absolute -top-1.5 -right-1.5 w-5 h-5 text-[.68rem] font-bold flex items-center justify-center" style="background:var(--red);color:#fff;display:none">0</span>
       </button>
       <a href="https://wa.me/573159502925?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20cascos" target="_blank" rel="noopener" class="btn btn-red text-sm" style="padding:.6rem 1.1rem">WhatsApp</a>
     </div>
@@ -112,10 +113,10 @@
   <div class="absolute -right-24 top-1/3 w-72 h-72 rounded-full opacity-20 blur-3xl" style="background:var(--red)"></div>
   <div class="max-w-7xl mx-auto px-4 pt-14 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 items-center relative">
     <div>
-      <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal in" style="color:var(--red)">Ibagué · Tolima — Cascos certificados DOT</p>
+      <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal in" style="color:var(--redtext)">Ibagué · Tolima — Cascos certificados DOT</p>
       <h1 class="disp font-black text-[3.4rem] leading-[.92] mt-5 md:text-[5.2rem]">
         <span class="reveal in block">Estrena casco</span>
-        <span class="reveal in block" style="animation-delay:.08s">a <span style="color:var(--red)">crédito</span></span>
+        <span class="reveal in block" style="animation-delay:.08s">a <span style="color:var(--redtext)">crédito</span></span>
         <span class="reveal in outline-text block" style="animation-delay:.16s">sin papeleo</span>
       </h1>
       <p class="reveal in mt-6 text-lg max-w-md" style="color:var(--muted);animation-delay:.24s">Las mejores marcas: ICH, Shaft, HRO, MT y más. Compra online y paga con PSE, tarjeta o <strong class="text-white">crédito ADDI a cuotas</strong>. Envíos a todo el país.</p>
@@ -123,7 +124,7 @@
         <a href="#catalogo" class="btn btn-red">Ver catálogo</a>
         <a href="#addi" class="btn btn-ghost">Comprar con ADDI</a>
       </div>
-      <div class="reveal in flex flex-wrap gap-x-8 gap-y-3 mt-10 mono text-[.68rem] uppercase tracking-[.16em]" style="color:var(--muted);animation-delay:.4s">
+      <div class="reveal in flex flex-wrap gap-x-8 gap-y-3 mt-10 mono text-[.72rem] uppercase tracking-[.16em]" style="color:var(--muted);animation-delay:.4s">
         <span><span class="text-white disp font-bold text-xl align-middle mr-1.5">2</span>Sedes</span>
         <span><span class="text-white disp font-bold text-xl align-middle mr-1.5">+67</span>Reseñas</span>
         <span><span class="text-white disp font-bold text-xl align-middle mr-1.5">DOT</span>Certificación</span>
@@ -135,22 +136,22 @@
       <div class="hazard-dark h-3 w-40 absolute -top-2 left-6 rotate-[-2deg]"></div>
       <div class="card p-8 relative overflow-hidden">
         <div class="absolute top-4 right-4 badge-rotate">
-          <div class="mono text-[.6rem] uppercase tracking-[.12em] px-3 py-2" style="background:var(--amber);color:#1a1400">Combo + Bluetooth<br><span class="disp font-black text-base tracking-normal">$240.000</span></div>
+          <div class="mono text-[.66rem] uppercase tracking-[.12em] px-3 py-2" style="background:var(--amber);color:#1a1400">Combo + Bluetooth<br><span class="disp font-black text-base tracking-normal">$240.000</span></div>
         </div>
         <img src="assets/img/ich-501-solid.png" alt="Casco integral ICH 501 SP Solid" class="w-full max-w-sm mx-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.6)]">
         <div class="flex items-end justify-between mt-2">
           <div>
-            <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">ICH — Integral</p>
+            <p class="mono text-[.7rem] uppercase tracking-[.2em]" style="color:var(--redtext)">ICH — Integral</p>
             <p class="disp font-bold text-2xl mt-1">ICH 501 SP</p>
           </div>
           <div class="text-right">
-            <p class="mono text-[.62rem] uppercase line-through" style="color:var(--muted)">$150.000</p>
+            <p class="mono text-[.68rem] uppercase line-through" style="color:var(--muted)">$150.000</p>
             <p class="disp font-black text-3xl" style="color:var(--amber)">$130.000</p>
           </div>
         </div>
         <button onclick="openProduct('ich-501-solid')" class="btn btn-ghost w-full mt-5">Elegir talla y color</button>
       </div>
-      <div class="flex items-center gap-2 mono text-[.64rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">
+      <div class="flex items-center gap-2 mono text-[.7rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">
         <span class="w-2 h-2 rounded-full inline-block" style="background:var(--red)"></span> Stock en tiempo real — tallas S · M · L · XL
       </div>
     </div>
@@ -161,24 +162,24 @@
 <div class="border-y" style="border-color:var(--line);background:var(--panel)">
   <div class="marquee py-3">
     <div class="marquee-track disp font-bold text-xl tracking-wider" style="color:var(--ink)">
-      <span class="mx-6">ICH</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">SHAFT</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">HRO</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">MT</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">XSPORT</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">DFR</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">CRÉDITO ADDI</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">PSE TODOS LOS BANCOS</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">ENVÍOS NACIONALES</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">ICH</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">SHAFT</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">HRO</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">MT</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">XSPORT</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">DFR</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">CRÉDITO ADDI</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">PSE TODOS LOS BANCOS</span><span class="mx-6" style="color:var(--red)">·</span>
-      <span class="mx-6">ENVÍOS NACIONALES</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">ICH</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">SHAFT</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">HRO</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">MT</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">XSPORT</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">DFR</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">CRÉDITO ADDI</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">PSE TODOS LOS BANCOS</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">ENVÍOS NACIONALES</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">ICH</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">SHAFT</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">HRO</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">MT</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">XSPORT</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">DFR</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">CRÉDITO ADDI</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">PSE TODOS LOS BANCOS</span><span class="mx-6" style="color:var(--redtext)">·</span>
+      <span class="mx-6">ENVÍOS NACIONALES</span><span class="mx-6" style="color:var(--redtext)">·</span>
     </div>
   </div>
 </div>
@@ -187,7 +188,7 @@
 <section id="catalogo" class="max-w-7xl mx-auto px-4 py-16 md:py-24">
   <div class="flex flex-wrap items-end justify-between gap-6 mb-10 reveal">
     <div>
-      <p class="mono text-[.7rem] tracking-[.3em] uppercase" style="color:var(--red)">Catálogo</p>
+      <p class="mono text-[.7rem] tracking-[.3em] uppercase" style="color:var(--redtext)">Catálogo</p>
       <h2 class="disp font-black text-4xl md:text-5xl mt-2">Elige tu casco</h2>
     </div>
     <div class="flex flex-wrap gap-2" id="filters">
@@ -198,7 +199,7 @@
     </div>
   </div>
   <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5" id="grid"></div>
-  <p class="mono text-[.66rem] uppercase tracking-[.16em] mt-10 reveal" style="color:var(--muted)">
+  <p class="mono text-[.7rem] uppercase tracking-[.16em] mt-10 reveal" style="color:var(--muted)">
     +500 referencias disponibles en los puntos de venta · Catálogo en línea en crecimiento
   </p>
 </section>
@@ -217,15 +218,15 @@
     </div>
     <div class="space-y-4">
       <div class="card p-5 flex gap-5 items-start reveal">
-        <span class="disp font-black text-4xl leading-none" style="color:var(--red)">01</span>
+        <span class="disp font-black text-4xl leading-none" style="color:var(--redtext)">01</span>
         <div><p class="disp font-bold text-xl">Elige tu casco</p><p class="mt-1" style="color:var(--muted)">Agrégalo al carrito en la tienda online.</p></div>
       </div>
       <div class="card p-5 flex gap-5 items-start reveal" style="animation-delay:.08s">
-        <span class="disp font-black text-4xl leading-none" style="color:var(--red)">02</span>
+        <span class="disp font-black text-4xl leading-none" style="color:var(--redtext)">02</span>
         <div><p class="disp font-bold text-xl">Al pagar, elige ADDI</p><p class="mt-1" style="color:var(--muted)">Ingresa tu cédula y tu celular. Sin tarjeta de crédito.</p></div>
       </div>
       <div class="card p-5 flex gap-5 items-start reveal" style="animation-delay:.16s">
-        <span class="disp font-black text-4xl leading-none" style="color:var(--red)">03</span>
+        <span class="disp font-black text-4xl leading-none" style="color:var(--redtext)">03</span>
         <div><p class="disp font-bold text-xl">Estrena hoy, paga en cuotas</p><p class="mt-1" style="color:var(--muted)">Elige entre 3 y 24 cuotas. El riesgo de crédito lo asume ADDI, tú recibes tu casco.</p></div>
       </div>
     </div>
@@ -234,20 +235,25 @@
 
 <!-- ═══ SEDES ═══ -->
 <section id="sedes" class="max-w-7xl mx-auto px-4 py-16 md:py-24">
-  <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal" style="color:var(--red)">Dónde estamos</p>
+  <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal" style="color:var(--redtext)">Dónde estamos</p>
   <h2 class="disp font-black text-4xl md:text-5xl mt-2 mb-10 reveal">Dos puntos en Ibagué</h2>
   <div class="grid md:grid-cols-2 gap-5">
     <div class="card p-8 reveal">
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-3" style="color:var(--red)">Sede 01 — El Carmen</p>
-      <p class="disp font-bold text-2xl">Carrera 6 #24-92</p>
-      <p class="mt-1" style="color:var(--muted)">Barrio El Carmen, Ibagué</p>
-      <p class="mono text-[.7rem] uppercase tracking-[.12em] mt-5" style="color:var(--muted)">Lun–Sáb 9:00–19:30 · Dom 10:00–17:00</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mb-3" style="color:var(--redtext)">Sede 01 — El Carmen</p>
+      <p class="disp font-bold text-2xl">Calle 24 con Sexta</p>
+      <p class="mt-1" style="color:var(--muted)">Carrera 6 #24-92 · Barrio El Carmen, Ibagué</p>
+      <div class="mt-4 space-y-1 text-sm">
+        <p>Lun–Sáb <span class="text-white">9:00 a 19:30</span> · Dom <span class="text-white">10:00 a 17:00</span></p>
+        <p>Fijo: <a class="text-white hover:underline" href="tel:+573125027666">312 502 7666</a></p>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Almacen+Credi+Cascos+Carrera+6+%2324-92+Ibagu%C3%A9" target="_blank" rel="noopener" class="mono text-[.7rem] uppercase tracking-[.16em] inline-block mt-5 hover:underline" style="color:var(--redtext)">Cómo llegar →</a>
     </div>
     <div class="card p-8 reveal" style="animation-delay:.08s">
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-3" style="color:var(--red)">Sede 02 — Guabinal</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mb-3" style="color:var(--redtext)">Sede 02 — Guabinal</p>
       <p class="disp font-bold text-2xl">Calle 24 con Guabinal</p>
-      <p class="mt-1" style="color:var(--muted)">Ibagué</p>
+      <p class="mt-1" style="color:var(--muted)">Ibagué · Punto de venta y despacho de envíos a todo Colombia</p>
       <p class="mono text-[.7rem] uppercase tracking-[.12em] mt-5" style="color:var(--muted)">Atención personalizada en ambas sedes</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Credi+Cascos+Guabinal+Calle+24+Ibagu%C3%A9" target="_blank" rel="noopener" class="mono text-[.7rem] uppercase tracking-[.16em] inline-block mt-5 hover:underline" style="color:var(--redtext)">Cómo llegar →</a>
     </div>
   </div>
 </section>
@@ -257,23 +263,23 @@
   <div class="max-w-7xl mx-auto px-4 py-16 md:py-20">
     <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
       <h2 class="disp font-black text-3xl md:text-4xl reveal">Lo que dicen en la calle</h2>
-      <p class="mono text-[.68rem] uppercase tracking-[.16em] reveal" style="color:var(--muted)">+67 reseñas en Google</p>
+      <p class="mono text-[.72rem] uppercase tracking-[.16em] reveal" style="color:var(--muted)">+67 reseñas en Google</p>
     </div>
     <div class="grid md:grid-cols-3 gap-5">
       <div class="card p-6 reveal">
         <p class="text-amber-400 mb-3 text-sm tracking-[.3em]">★★★★★</p>
         <p class="leading-relaxed">"Excelente atención, me asesoraron con la talla correcta y me fui con mi casco a crédito el mismo día."</p>
-        <p class="mono text-[.66rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Ibagué</p>
+        <p class="mono text-[.7rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Ibagué</p>
       </div>
       <div class="card p-6 reveal" style="animation-delay:.08s">
         <p class="text-amber-400 mb-3 text-sm tracking-[.3em]">★★★★★</p>
         <p class="leading-relaxed">"Compré por redes y me lo enviaron a Cali sin problema. Muy seria la tienda, certificado y con garantía."</p>
-        <p class="mono text-[.66rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Envío nacional</p>
+        <p class="mono text-[.7rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Envío nacional</p>
       </div>
       <div class="card p-6 reveal" style="animation-delay:.16s">
         <p class="text-amber-400 mb-3 text-sm tracking-[.3em]">★★★★★</p>
         <p class="leading-relaxed">"La mejor tienda de cascos de Ibagué, tienen de todo: integrales, abatibles y accesorios para la moto."</p>
-        <p class="mono text-[.66rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Guabinal</p>
+        <p class="mono text-[.7rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Guabinal</p>
       </div>
     </div>
   </div>
@@ -281,7 +287,7 @@
 
 <!-- ═══ CTA FINAL ═══ -->
 <section class="max-w-7xl mx-auto px-4 py-20 md:py-28 text-center">
-  <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal" style="color:var(--red)">Seguridad que se estrena</p>
+  <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal" style="color:var(--redtext)">Seguridad que se estrena</p>
   <h2 class="disp font-black text-4xl md:text-7xl leading-[.95] mt-4 reveal">Tu casco nuevo<br><span class="outline-text">te está esperando</span></h2>
   <div class="flex flex-wrap justify-center gap-3 mt-10 reveal">
     <a href="#catalogo" class="btn btn-red pulse">Comprar ahora</a>
@@ -294,30 +300,30 @@
   <div class="hazard h-1 w-full"></div>
   <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-10">
     <div>
-      <p class="disp font-black text-2xl">CREDI<span style="color:var(--red)">CASCOS</span></p>
+      <img src="assets/img/logo.svg" alt="Credi Cascos" class="h-10 w-auto">
       <p class="mt-3 text-sm leading-relaxed" style="color:var(--muted)">Cascos · Llantas · Accesorios. Dos sedes en Ibagué y envíos a todo Colombia.</p>
     </div>
     <div>
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Contacto</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Contacto</p>
       <p class="text-sm mb-2">WhatsApp: <a class="text-white hover:underline" href="https://wa.me/573159502925" target="_blank" rel="noopener">+57 315 950 2925</a></p>
       <p class="text-sm mb-2">Fijo: <span class="text-white">312 502 7666</span></p>
       <p class="text-sm" style="color:var(--muted)">Atención Lun–Dom</p>
     </div>
     <div>
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Redes</p>
-      <p class="text-sm mb-2"><a class="hover:text-white transition" href="#" target="_blank" rel="noopener">Instagram — @credicasco</a></p>
-      <p class="text-sm mb-2"><a class="hover:text-white transition" href="#" target="_blank" rel="noopener">TikTok — @credicasco</a></p>
-      <p class="text-sm"><a class="hover:text-white transition" href="#" target="_blank" rel="noopener">Facebook — Credicasco</a></p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Redes</p>
+      <p class="text-sm mb-2"><a class="hover:text-white transition" href="https://www.instagram.com/credicasco/" target="_blank" rel="noopener">Instagram — @credicasco</a></p>
+      <p class="text-sm mb-2"><a class="hover:text-white transition" href="https://www.tiktok.com/@credicasco" target="_blank" rel="noopener">TikTok — @credicasco</a></p>
+      <p class="text-sm"><a class="hover:text-white transition" href="https://www.facebook.com/100090178500266/" target="_blank" rel="noopener">Facebook — Credicasco</a></p>
     </div>
     <div>
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Pagos</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Pagos</p>
       <p class="text-sm mb-2">PSE — todos los bancos</p>
       <p class="text-sm mb-2">Tarjetas · Nequi · Daviplata</p>
       <p class="text-sm">Crédito ADDI a cuotas</p>
     </div>
   </div>
   <div class="border-t" style="border-color:var(--line)">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3 mono text-[.62rem] uppercase tracking-[.16em]" style="color:var(--muted)">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3 mono text-[.68rem] uppercase tracking-[.16em]" style="color:var(--muted)">
       <span>© 2026 Credi Cascos — Ibagué, Tolima</span>
       <span>Landing de demostración · Desarrollada por <span class="text-white">NativaSoft</span></span>
     </div>
@@ -331,7 +337,7 @@
 </a>
 
 <!-- ═══ TOAST ═══ -->
-<div id="toast" class="toast text-sm"><span class="disp font-bold uppercase tracking-wider" style="color:var(--red)">✓</span> Agregado al carrito</div>
+<div id="toast" class="toast text-sm"><span class="disp font-bold uppercase tracking-wider" style="color:var(--redtext)">✓</span> Agregado al carrito</div>
 
 <!-- ═══ MODAL PRODUCTO ═══ -->
 <div id="productModal" class="modal">
@@ -394,12 +400,12 @@ function renderGrid(){
   const list = PRODUCTS.filter(p => filter==='todos' || p.type===filter);
   g.innerHTML = list.map((p,i) => `
     <div class="card p-4 flex flex-col reveal in" style="animation-delay:${i*40}ms">
-      ${p.tag ? `<span class="mono text-[.58rem] uppercase tracking-[.18em] px-2 py-1 self-start mb-3" style="background:${p.tag==='Más vendido'?'var(--red)':'var(--amber)'};color:${p.tag==='Más vendido'?'#fff':'#1a1400'}">${p.tag}</span>` : `<span class="h-6"></span>`}
+      ${p.tag ? `<span class="mono text-[.64rem] uppercase tracking-[.18em] px-2 py-1 self-start mb-3" style="background:${p.tag==='Más vendido'?'var(--red)':'var(--amber)'};color:${p.tag==='Más vendido'?'#fff':'#1a1400'}">${p.tag}</span>` : `<span class="h-6"></span>`}
       <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full aspect-square object-contain mix-blend-lighten">
-      <p class="mono text-[.62rem] uppercase tracking-[.18em] mt-3" style="color:var(--red)">${p.brand} — ${typeName(p.type)}</p>
+      <p class="mono text-[.68rem] uppercase tracking-[.18em] mt-3" style="color:var(--redtext)">${p.brand} — ${typeName(p.type)}</p>
       <p class="disp font-bold text-lg leading-tight mt-1">${p.name}</p>
       <div class="flex items-baseline gap-2 mt-1.5">
-        ${p.old ? `<span class="mono text-[.62rem] line-through" style="color:var(--muted)">${fmt(p.old)}</span>` : ''}
+        ${p.old ? `<span class="mono text-[.68rem] line-through" style="color:var(--muted)">${fmt(p.old)}</span>` : ''}
         <span class="disp font-black text-xl" style="color:var(--amber)">${fmt(p.price)}</span>
       </div>
       <button onclick="openProduct('${p.id}')" class="btn btn-ghost w-full mt-4 text-sm" style="padding:.6rem 1rem">Elegir talla · color</button>
@@ -416,7 +422,7 @@ function openProduct(id){
       <img src="${p.img}" alt="${p.name}" class="w-full aspect-square object-contain mix-blend-lighten border" style="border-color:var(--line)">
     </div>
     <div>
-      <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">${p.brand} — ${typeName(p.type)} · DOT</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em]" style="color:var(--redtext)">${p.brand} — ${typeName(p.type)} · DOT</p>
       <h3 class="disp font-black text-3xl mt-1">${p.name}</h3>
       <div class="flex items-baseline gap-3 mt-2">
         ${p.old ? `<span class="mono line-through" style="color:var(--muted)">${fmt(p.old)}</span>` : ''}
@@ -424,10 +430,10 @@ function openProduct(id){
       </div>
       <p class="mt-4 text-sm leading-relaxed" style="color:var(--muted)">Casco ${typeName(p.type).toLowerCase()} certificado DOT. Tapizado desmontable, visor con protección UV y tallas disponibles en stock real.</p>
 
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mt-6 mb-2" style="color:var(--muted)">Color</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mt-6 mb-2" style="color:var(--muted)">Color</p>
       <div class="flex flex-wrap gap-2" id="colorChips"></div>
 
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mt-5 mb-2" style="color:var(--muted)">Talla</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mt-5 mb-2" style="color:var(--muted)">Talla</p>
       <div class="flex flex-wrap gap-2" id="sizeChips"></div>
 
       <button id="addBtn" onclick="addToCart()" class="btn btn-red w-full mt-7" disabled style="opacity:.4;cursor:not-allowed">Selecciona talla y color</button>
@@ -483,7 +489,7 @@ function cartTotal(){ return cart.reduce((s,i)=>s+i.price,0); }
 function renderCheckoutStep1(){
   const body = document.getElementById('checkoutBody');
   body.innerHTML = `
-    <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">Paso 1 de 3 — Resumen</p>
+    <p class="mono text-[.7rem] uppercase tracking-[.2em]" style="color:var(--redtext)">Paso 1 de 3 — Resumen</p>
     <h3 class="disp font-black text-3xl mt-1">Tu pedido</h3>
     <div class="mt-5 divide-y" style="border-color:var(--line)">
       ${cart.map((it,i)=>`
@@ -491,24 +497,24 @@ function renderCheckoutStep1(){
           <img src="${it.img}" alt="" class="w-14 h-14 object-contain mix-blend-lighten">
           <div class="flex-1">
             <p class="disp font-bold">${it.name}</p>
-            <p class="mono text-[.62rem] uppercase tracking-[.12em] mt-0.5" style="color:var(--muted)">Talla ${it.size} · ${it.color}</p>
+            <p class="mono text-[.68rem] uppercase tracking-[.12em] mt-0.5" style="color:var(--muted)">Talla ${it.size} · ${it.color}</p>
           </div>
           <p class="disp font-bold text-lg">${fmt(it.price)}</p>
-          <button onclick="removeItem(${i})" class="mono text-[.62rem] uppercase" style="color:var(--muted)">✕</button>
+          <button onclick="removeItem(${i})" class="mono text-[.68rem] uppercase" style="color:var(--muted)">✕</button>
         </div>`).join('')}
     </div>
     <div class="flex items-center justify-between mt-5 pt-4" style="border-top:1px solid var(--line)">
       <p class="disp font-bold text-xl">Total</p>
       <p class="disp font-black text-3xl" style="color:var(--amber)">${fmt(cartTotal())}</p>
     </div>
-    <p class="mono text-[.62rem] uppercase tracking-[.14em] mt-2" style="color:var(--muted)">Envío a coordinar por WhatsApp · Entrega en Ibagué o a todo Colombia</p>
+    <p class="mono text-[.68rem] uppercase tracking-[.14em] mt-2" style="color:var(--muted)">Envío a coordinar por WhatsApp · Entrega en Ibagué o a todo Colombia</p>
     <button onclick="renderCheckoutStep2()" class="btn btn-red w-full mt-6">Continuar al pago</button>`;
 }
 function removeItem(i){ cart.splice(i,1); updateCartCount(); cart.length?renderCheckoutStep1():openCheckout(); }
 function renderCheckoutStep2(){
   const body = document.getElementById('checkoutBody');
   body.innerHTML = `
-    <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">Paso 2 de 3 — Método de pago</p>
+    <p class="mono text-[.7rem] uppercase tracking-[.2em]" style="color:var(--redtext)">Paso 2 de 3 — Método de pago</p>
     <h3 class="disp font-black text-3xl mt-1">¿Cómo quieres pagar?</h3>
     <div class="grid sm:grid-cols-2 gap-3 mt-6">
       <div class="pay-opt ${payMode==='pse'?'on':''}" onclick="payMode='pse';payBank=null;renderPayPanel()">
@@ -525,7 +531,7 @@ function renderCheckoutStep2(){
       <button onclick="renderCheckoutStep1()" class="btn btn-ghost w-1/3 text-sm">← Resumen</button>
       <button id="payBtn" onclick="renderCheckoutStep3()" class="btn btn-red flex-1" disabled style="opacity:.4;cursor:not-allowed">Pagar ${fmt(cartTotal())}</button>
     </div>
-    <p class="mono text-[.6rem] uppercase tracking-[.14em] mt-4 text-center" style="color:var(--muted)">También aceptamos: tarjetas Visa · Mastercard · Amex · Nequi · Daviplata · Efectivo</p>`;
+    <p class="mono text-[.66rem] uppercase tracking-[.14em] mt-4 text-center" style="color:var(--muted)">También aceptamos: tarjetas Visa · Mastercard · Amex · Nequi · Daviplata · Efectivo</p>`;
   renderPayPanel();
 }
 function renderPayPanel(){
@@ -536,7 +542,7 @@ function renderPayPanel(){
   const phPrev = document.getElementById('addiPhone')?.value || '';
   if(payMode==='pse'){
     panel.innerHTML = `
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-3" style="color:var(--muted)">Selecciona tu banco</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mb-3" style="color:var(--muted)">Selecciona tu banco</p>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${BANKS.map(b=>`<button class="bank ${payBank===b?'on':''}" onclick="payBank='${b}';renderPayPanel()">${b}</button>`).join('')}</div>`;
     btn.disabled = !payBank; btn.style.opacity = payBank?'1':'.4'; btn.style.cursor = payBank?'pointer':'not-allowed';
     btn.textContent = payBank ? `Pagar con ${payBank}` : 'Selecciona tu banco';
@@ -547,7 +553,7 @@ function renderPayPanel(){
         <div><label>Cédula</label><input id="addiDoc" inputmode="numeric" maxlength="10" placeholder="1000000000" value="${docPrev}"></div>
         <div><label>Celular</label><input id="addiPhone" inputmode="numeric" maxlength="10" placeholder="3000000000" value="${phPrev}"></div>
       </div>
-      <p class="mono text-[.66rem] uppercase tracking-[.2em] mt-5 mb-2" style="color:var(--muted)">Cuotas</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.2em] mt-5 mb-2" style="color:var(--muted)">Cuotas</p>
       <div class="grid grid-cols-5 gap-2">
         ${[3,6,12,18,24].map(c=>`<button class="bank ${payCuotas===c?'on':''}" onclick="payCuotas=${c};renderPayPanel()">${c}</button>`).join('')}
       </div>
@@ -555,7 +561,7 @@ function renderPayPanel(){
     btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor='pointer';
     btn.textContent = `Solicitar crédito ADDI`;
   } else {
-    panel.innerHTML = `<p class="mono text-[.66rem] uppercase tracking-[.14em] py-6 text-center" style="color:var(--muted)">Elige un método de pago para continuar</p>`;
+    panel.innerHTML = `<p class="mono text-[.7rem] uppercase tracking-[.14em] py-6 text-center" style="color:var(--muted)">Elige un método de pago para continuar</p>`;
     btn.disabled = true; btn.style.opacity='.4';
   }
 }
@@ -586,7 +592,7 @@ function renderCheckoutStep3(){
             ? `Tu crédito ADDI fue aprobado. Pagas <strong class="text-white">${fmt(cuota)}</strong> por cuota durante <strong class="text-white">${payCuotas} meses</strong>.`
             : `Recibimos tu pago por ${payBank}.`}
         </p>
-        <p class="mono text-[.64rem] uppercase tracking-[.16em] mt-5" style="color:var(--muted)">Pedido ${order} · Total ${fmt(cartTotal())}</p>
+        <p class="mono text-[.7rem] uppercase tracking-[.16em] mt-5" style="color:var(--muted)">Pedido ${order} · Total ${fmt(cartTotal())}</p>
         <div class="max-w-md mx-auto mt-6 p-4 text-left text-sm" style="border:1px dashed var(--line2)">
           <p class="disp font-bold uppercase tracking-wider">¿Qué sigue?</p>
           <p class="mt-2" style="color:var(--muted)">Nuestro equipo recibe tu pedido al instante y te contacta por <strong class="text-white">WhatsApp</strong> para coordinar la entrega en Ibagué o el envío a tu ciudad.</p>
@@ -604,7 +610,7 @@ function closeCheckout(){ document.getElementById('checkoutModal').classList.rem
 
 /* ═══════════ UI ═══════════ */
 function toast(msg){
-  const t = document.getElementById('toast'); t.innerHTML = `<span class="disp font-bold uppercase tracking-wider" style="color:var(--red)">✓</span> ${msg}`;
+  const t = document.getElementById('toast'); t.innerHTML = `<span class="disp font-bold uppercase tracking-wider" style="color:var(--redtext)">✓</span> ${msg}`;
   t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
 }
 document.querySelectorAll('#filters .filter-btn').forEach(b=>b.addEventListener('click',()=>{
