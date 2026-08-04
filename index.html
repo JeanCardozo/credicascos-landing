@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credi Cascos — Cascos certificados a crédito en Ibagué | PSE · ADDI</title>
+<meta name="description" content="Cascos certificados DOT en Ibagué. Compra online y paga con PSE, tarjeta, Nequi o crédito ADDI a cuotas. Envíos a todo Colombia. Dos sedes en Ibagué.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg:#0b0b0d; --panel:#141419; --panel2:#1a1a21;
+    --ink:#f4f1ea; --muted:#8d8a94; --red:#e62014; --amber:#ffb300;
+    --line:rgba(244,241,234,.1); --line2:rgba(244,241,234,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Barlow',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .disp{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  ::selection{background:var(--red);color:#fff}
+  .noise::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hazard{background:repeating-linear-gradient(-45deg,var(--red) 0 14px,transparent 14px 28px)}
+  .hazard-dark{background:repeating-linear-gradient(-45deg,rgba(244,241,234,.14) 0 12px,transparent 12px 24px)}
+  .gridbg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+  .outline-text{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:1.02rem;padding:.85rem 1.6rem;transition:transform .15s ease,background .15s ease,border-color .15s ease;cursor:pointer;border:none}
+  .btn:active{transform:scale(.97)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#ff2b1f}
+  .btn-ghost{background:transparent;border:1px solid var(--line2);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--red);color:var(--red)}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .6rem;border:1px solid var(--line2);color:var(--muted);cursor:pointer;transition:all .12s ease;background:transparent}
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip.on{border-color:var(--red);color:#fff;background:rgba(230,32,20,.14)}
+  .card{background:var(--panel);border:1px solid var(--line);transition:border-color .2s ease,transform .2s ease}
+  .card:hover{border-color:var(--line2)}
+  .tick{stroke-dasharray:60;stroke-dashoffset:60;animation:tick .5s .1s ease forwards}
+  @keyframes tick{to{stroke-dashoffset:0}}
+  .marquee{display:flex;gap:0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:flex;flex-shrink:0;animation:scroll 28s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:1rem}
+  .modal.open{display:flex}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(6,6,8,.82);backdrop-filter:blur(6px)}
+  .modal-box{position:relative;width:100%;max-width:64rem;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line2)}
+  .spin{width:2.6rem;height:2.6rem;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--red);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{position:fixed;bottom:6.5rem;right:1.25rem;z-index:95;background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--red);padding:.9rem 1.2rem;transform:translateX(120%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .toast.show{transform:none}
+  .pulse{animation:pulse 2.2s ease infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,32,20,.45)}50%{box-shadow:0 0 0 12px rgba(230,32,20,0)}}
+  .badge-rotate{animation:floaty 5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+  input,select{background:var(--bg);border:1px solid var(--line2);color:var(--ink);padding:.7rem .9rem;font-size:.95rem;width:100%;outline:none;transition:border-color .15s}
+  input:focus,select:focus{border-color:var(--red)}
+  label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.35rem}
+  .pay-opt{border:1px solid var(--line2);padding:1rem;cursor:pointer;transition:all .15s ease;background:var(--bg)}
+  .pay-opt:hover{border-color:var(--ink)}
+  .pay-opt.on{border-color:var(--red);background:rgba(230,32,20,.08)}
+  .bank{border:1px solid var(--line2);padding:.7rem .5rem;text-align:center;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);transition:all .12s;background:var(--bg)}
+  .bank:hover{border-color:var(--ink);color:var(--ink)}
+  .bank.on{border-color:var(--red);color:#fff;background:rgba(230,32,20,.1)}
+  .cat-card{display:block}
+  .filter-btn{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1rem;border:1px solid var(--line2);color:var(--muted);cursor:pointer;background:transparent;transition:all .15s}
+  .filter-btn:hover{color:var(--ink)}
+  .filter-btn.on{color:#fff;border-color:var(--red);background:rgba(230,32,20,.12)}
+</style>
+</head>
+<body class="noise">
+
+<!-- ═══ NOTICE BAR ═══ -->
+<div class="hazard h-1.5 w-full"></div>
+<div class="border-b" style="border-color:var(--line);background:var(--panel)">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 mono text-[.66rem] tracking-[.14em] uppercase" style="color:var(--muted)">
+    <span>Envíos a todo Colombia</span><span style="color:var(--line2)">|</span>
+    <span class="text-white">Paga con PSE, tarjeta, Nequi o crédito ADDI</span><span style="color:var(--line2)">|</span>
+    <span>2 sedes en Ibagué</span>
+  </div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header class="sticky top-0 z-50 border-b" style="border-color:var(--line);background:rgba(11,11,13,.88);backdrop-filter:blur(12px)">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+    <a href="#" class="disp font-black text-2xl leading-none tracking-tight" style="color:var(--ink)">
+      CREDI<span style="color:var(--red)">CASCOS</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[.82rem] uppercase tracking-[.14em] mono" style="color:var(--muted)">
+      <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
+      <a href="#addi" class="hover:text-white transition">Crédito ADDI</a>
+      <a href="#sedes" class="hover:text-white transition">Sedes</a>
+      <a href="#contacto" class="hover:text-white transition">Contacto</a>
+    </nav>
+    <div class="flex items-center gap-2.5">
+      <button onclick="openCheckout()" class="relative p-2.5 border" style="border-color:var(--line2)" aria-label="Carrito">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span id="cartCount" class="absolute -top-1.5 -right-1.5 w-5 h-5 text-[.62rem] font-bold flex items-center justify-center" style="background:var(--red);color:#fff;display:none">0</span>
+      </button>
+      <a href="https://wa.me/573159502925?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20cascos" target="_blank" rel="noopener" class="btn btn-red text-sm" style="padding:.6rem 1.1rem">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 gridbg" style="mask-image:radial-gradient(ellipse at 30% 40%,black 30%,transparent 75%)"></div>
+  <div class="absolute -right-24 top-1/3 w-72 h-72 rounded-full opacity-20 blur-3xl" style="background:var(--red)"></div>
+  <div class="max-w-7xl mx-auto px-4 pt-14 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 items-center relative">
+    <div>
+      <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal in" style="color:var(--red)">Ibagué · Tolima — Cascos certificados DOT</p>
+      <h1 class="disp font-black text-[3.4rem] leading-[.92] mt-5 md:text-[5.2rem]">
+        <span class="reveal in block">Estrena casco</span>
+        <span class="reveal in block" style="animation-delay:.08s">a <span style="color:var(--red)">crédito</span></span>
+        <span class="reveal in outline-text block" style="animation-delay:.16s">sin papeleo</span>
+      </h1>
+      <p class="reveal in mt-6 text-lg max-w-md" style="color:var(--muted);animation-delay:.24s">Las mejores marcas: ICH, Shaft, HRO, MT y más. Compra online y paga con PSE, tarjeta o <strong class="text-white">crédito ADDI a cuotas</strong>. Envíos a todo el país.</p>
+      <div class="reveal in flex flex-wrap gap-3 mt-8" style="animation-delay:.32s">
+        <a href="#catalogo" class="btn btn-red">Ver catálogo</a>
+        <a href="#addi" class="btn btn-ghost">Comprar con ADDI</a>
+      </div>
+      <div class="reveal in flex flex-wrap gap-x-8 gap-y-3 mt-10 mono text-[.68rem] uppercase tracking-[.16em]" style="color:var(--muted);animation-delay:.4s">
+        <span><span class="text-white disp font-bold text-xl align-middle mr-1.5">2</span>Sedes</span>
+        <span><span class="text-white disp font-bold text-xl align-middle mr-1.5">+67</span>Reseñas</span>
+        <span><span class="text-white disp font-bold text-xl align-middle mr-1.5">DOT</span>Certificación</span>
+      </div>
+    </div>
+
+    <!-- Hero producto -->
+    <div class="relative reveal in" style="animation-delay:.25s">
+      <div class="hazard-dark h-3 w-40 absolute -top-2 left-6 rotate-[-2deg]"></div>
+      <div class="card p-8 relative overflow-hidden">
+        <div class="absolute top-4 right-4 badge-rotate">
+          <div class="mono text-[.6rem] uppercase tracking-[.12em] px-3 py-2" style="background:var(--amber);color:#1a1400">Combo + Bluetooth<br><span class="disp font-black text-base tracking-normal">$240.000</span></div>
+        </div>
+        <img src="assets/img/ich-501-solid.png" alt="Casco integral ICH 501 SP Solid" class="w-full max-w-sm mx-auto drop-shadow-[0_30px_40px_rgba(0,0,0,.6)]">
+        <div class="flex items-end justify-between mt-2">
+          <div>
+            <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">ICH — Integral</p>
+            <p class="disp font-bold text-2xl mt-1">ICH 501 SP</p>
+          </div>
+          <div class="text-right">
+            <p class="mono text-[.62rem] uppercase line-through" style="color:var(--muted)">$150.000</p>
+            <p class="disp font-black text-3xl" style="color:var(--amber)">$130.000</p>
+          </div>
+        </div>
+        <button onclick="openProduct('ich-501-solid')" class="btn btn-ghost w-full mt-5">Elegir talla y color</button>
+      </div>
+      <div class="flex items-center gap-2 mono text-[.64rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">
+        <span class="w-2 h-2 rounded-full inline-block" style="background:var(--red)"></span> Stock en tiempo real — tallas S · M · L · XL
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="border-y" style="border-color:var(--line);background:var(--panel)">
+  <div class="marquee py-3">
+    <div class="marquee-track disp font-bold text-xl tracking-wider" style="color:var(--ink)">
+      <span class="mx-6">ICH</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">SHAFT</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">HRO</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">MT</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">XSPORT</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">DFR</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">CRÉDITO ADDI</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">PSE TODOS LOS BANCOS</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">ENVÍOS NACIONALES</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">ICH</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">SHAFT</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">HRO</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">MT</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">XSPORT</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">DFR</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">CRÉDITO ADDI</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">PSE TODOS LOS BANCOS</span><span class="mx-6" style="color:var(--red)">·</span>
+      <span class="mx-6">ENVÍOS NACIONALES</span><span class="mx-6" style="color:var(--red)">·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CATÁLOGO ═══ -->
+<section id="catalogo" class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+  <div class="flex flex-wrap items-end justify-between gap-6 mb-10 reveal">
+    <div>
+      <p class="mono text-[.7rem] tracking-[.3em] uppercase" style="color:var(--red)">Catálogo</p>
+      <h2 class="disp font-black text-4xl md:text-5xl mt-2">Elige tu casco</h2>
+    </div>
+    <div class="flex flex-wrap gap-2" id="filters">
+      <button class="filter-btn on" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="integral">Integrales</button>
+      <button class="filter-btn" data-filter="abatible">Abatibles</button>
+      <button class="filter-btn" data-filter="abierto">Abiertos</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5" id="grid"></div>
+  <p class="mono text-[.66rem] uppercase tracking-[.16em] mt-10 reveal" style="color:var(--muted)">
+    +500 referencias disponibles en los puntos de venta · Catálogo en línea en crecimiento
+  </p>
+</section>
+
+<!-- ═══ ADDI ═══ -->
+<section id="addi" class="relative overflow-hidden" style="background:var(--panel)">
+  <div class="hazard h-1 w-full"></div>
+  <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal" style="color:var(--amber)">Crédito ADDI</p>
+      <h2 class="disp font-black text-4xl md:text-6xl leading-[.95] mt-3 reveal">Compra hoy.<br><span class="outline-text">Paga a cuotas.</span></h2>
+      <p class="mt-6 text-lg max-w-md reveal" style="color:var(--muted)">Solo con tu cédula y tu celular. Sin tarjeta de crédito, sin papeleo, 100% digital. <strong class="text-white">Aprobación en línea al instante.</strong></p>
+      <div class="mt-8 reveal">
+        <button onclick="openCheckout()" class="btn btn-ghost">Probar pago con ADDI</button>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div class="card p-5 flex gap-5 items-start reveal">
+        <span class="disp font-black text-4xl leading-none" style="color:var(--red)">01</span>
+        <div><p class="disp font-bold text-xl">Elige tu casco</p><p class="mt-1" style="color:var(--muted)">Agrégalo al carrito en la tienda online.</p></div>
+      </div>
+      <div class="card p-5 flex gap-5 items-start reveal" style="animation-delay:.08s">
+        <span class="disp font-black text-4xl leading-none" style="color:var(--red)">02</span>
+        <div><p class="disp font-bold text-xl">Al pagar, elige ADDI</p><p class="mt-1" style="color:var(--muted)">Ingresa tu cédula y tu celular. Sin tarjeta de crédito.</p></div>
+      </div>
+      <div class="card p-5 flex gap-5 items-start reveal" style="animation-delay:.16s">
+        <span class="disp font-black text-4xl leading-none" style="color:var(--red)">03</span>
+        <div><p class="disp font-bold text-xl">Estrena hoy, paga en cuotas</p><p class="mt-1" style="color:var(--muted)">Elige entre 3 y 24 cuotas. El riesgo de crédito lo asume ADDI, tú recibes tu casco.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SEDES ═══ -->
+<section id="sedes" class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+  <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal" style="color:var(--red)">Dónde estamos</p>
+  <h2 class="disp font-black text-4xl md:text-5xl mt-2 mb-10 reveal">Dos puntos en Ibagué</h2>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="card p-8 reveal">
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-3" style="color:var(--red)">Sede 01 — El Carmen</p>
+      <p class="disp font-bold text-2xl">Carrera 6 #24-92</p>
+      <p class="mt-1" style="color:var(--muted)">Barrio El Carmen, Ibagué</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.12em] mt-5" style="color:var(--muted)">Lun–Sáb 9:00–19:30 · Dom 10:00–17:00</p>
+    </div>
+    <div class="card p-8 reveal" style="animation-delay:.08s">
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-3" style="color:var(--red)">Sede 02 — Guabinal</p>
+      <p class="disp font-bold text-2xl">Calle 24 con Guabinal</p>
+      <p class="mt-1" style="color:var(--muted)">Ibagué</p>
+      <p class="mono text-[.7rem] uppercase tracking-[.12em] mt-5" style="color:var(--muted)">Atención personalizada en ambas sedes</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIOS ═══ -->
+<section class="border-t" style="border-color:var(--line);background:var(--panel)">
+  <div class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+      <h2 class="disp font-black text-3xl md:text-4xl reveal">Lo que dicen en la calle</h2>
+      <p class="mono text-[.68rem] uppercase tracking-[.16em] reveal" style="color:var(--muted)">+67 reseñas en Google</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="card p-6 reveal">
+        <p class="text-amber-400 mb-3 text-sm tracking-[.3em]">★★★★★</p>
+        <p class="leading-relaxed">"Excelente atención, me asesoraron con la talla correcta y me fui con mi casco a crédito el mismo día."</p>
+        <p class="mono text-[.66rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Ibagué</p>
+      </div>
+      <div class="card p-6 reveal" style="animation-delay:.08s">
+        <p class="text-amber-400 mb-3 text-sm tracking-[.3em]">★★★★★</p>
+        <p class="leading-relaxed">"Compré por redes y me lo enviaron a Cali sin problema. Muy seria la tienda, certificado y con garantía."</p>
+        <p class="mono text-[.66rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Envío nacional</p>
+      </div>
+      <div class="card p-6 reveal" style="animation-delay:.16s">
+        <p class="text-amber-400 mb-3 text-sm tracking-[.3em]">★★★★★</p>
+        <p class="leading-relaxed">"La mejor tienda de cascos de Ibagué, tienen de todo: integrales, abatibles y accesorios para la moto."</p>
+        <p class="mono text-[.66rem] uppercase tracking-[.14em] mt-4" style="color:var(--muted)">Cliente verificado · Guabinal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section class="max-w-7xl mx-auto px-4 py-20 md:py-28 text-center">
+  <p class="mono text-[.7rem] tracking-[.3em] uppercase reveal" style="color:var(--red)">Seguridad que se estrena</p>
+  <h2 class="disp font-black text-4xl md:text-7xl leading-[.95] mt-4 reveal">Tu casco nuevo<br><span class="outline-text">te está esperando</span></h2>
+  <div class="flex flex-wrap justify-center gap-3 mt-10 reveal">
+    <a href="#catalogo" class="btn btn-red pulse">Comprar ahora</a>
+    <a href="https://wa.me/573159502925?text=Hola%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20mi%20casco" target="_blank" rel="noopener" class="btn btn-ghost">Asesoría por WhatsApp</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="contacto" class="border-t" style="border-color:var(--line);background:var(--panel)">
+  <div class="hazard h-1 w-full"></div>
+  <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-10">
+    <div>
+      <p class="disp font-black text-2xl">CREDI<span style="color:var(--red)">CASCOS</span></p>
+      <p class="mt-3 text-sm leading-relaxed" style="color:var(--muted)">Cascos · Llantas · Accesorios. Dos sedes en Ibagué y envíos a todo Colombia.</p>
+    </div>
+    <div>
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Contacto</p>
+      <p class="text-sm mb-2">WhatsApp: <a class="text-white hover:underline" href="https://wa.me/573159502925" target="_blank" rel="noopener">+57 315 950 2925</a></p>
+      <p class="text-sm mb-2">Fijo: <span class="text-white">312 502 7666</span></p>
+      <p class="text-sm" style="color:var(--muted)">Atención Lun–Dom</p>
+    </div>
+    <div>
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Redes</p>
+      <p class="text-sm mb-2"><a class="hover:text-white transition" href="#" target="_blank" rel="noopener">Instagram — @credicasco</a></p>
+      <p class="text-sm mb-2"><a class="hover:text-white transition" href="#" target="_blank" rel="noopener">TikTok — @credicasco</a></p>
+      <p class="text-sm"><a class="hover:text-white transition" href="#" target="_blank" rel="noopener">Facebook — Credicasco</a></p>
+    </div>
+    <div>
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-4" style="color:var(--muted)">Pagos</p>
+      <p class="text-sm mb-2">PSE — todos los bancos</p>
+      <p class="text-sm mb-2">Tarjetas · Nequi · Daviplata</p>
+      <p class="text-sm">Crédito ADDI a cuotas</p>
+    </div>
+  </div>
+  <div class="border-t" style="border-color:var(--line)">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3 mono text-[.62rem] uppercase tracking-[.16em]" style="color:var(--muted)">
+      <span>© 2026 Credi Cascos — Ibagué, Tolima</span>
+      <span>Landing de demostración · Desarrollada por <span class="text-white">NativaSoft</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ WHATSAPP FLOTANTE ═══ -->
+<a href="https://wa.me/573159502925?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20cascos" target="_blank" rel="noopener" aria-label="WhatsApp"
+   class="fixed bottom-5 right-5 z-[70] w-14 h-14 rounded-full flex items-center justify-center pulse" style="background:var(--red)">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.2-3.5-.8-3-1.2-4.9-4.2-5-4.4-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.6c-.2.2-.3.4-.1.7.2.3.9 1.5 1.9 2.4 1.3 1.2 2.4 1.6 2.7 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .2 0 .7-.3 1.5Z"/></svg>
+</a>
+
+<!-- ═══ TOAST ═══ -->
+<div id="toast" class="toast text-sm"><span class="disp font-bold uppercase tracking-wider" style="color:var(--red)">✓</span> Agregado al carrito</div>
+
+<!-- ═══ MODAL PRODUCTO ═══ -->
+<div id="productModal" class="modal">
+  <div class="modal-backdrop" onclick="closeProduct()"></div>
+  <div class="modal-box p-6 md:p-8" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+    <button onclick="closeProduct()" class="absolute top-4 right-4 w-9 h-9 border flex items-center justify-center" style="border-color:var(--line2)" aria-label="Cerrar">✕</button>
+    <div id="productBody" class="grid md:grid-cols-2 gap-8"></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL CHECKOUT ═══ -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-backdrop" onclick="closeCheckout()"></div>
+  <div class="modal-box max-w-3xl p-6 md:p-8" role="dialog" aria-modal="true" aria-label="Pago">
+    <button onclick="closeCheckout()" class="absolute top-4 right-4 w-9 h-9 border flex items-center justify-center" style="border-color:var(--line2)" aria-label="Cerrar">✕</button>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════ DATOS DE PRODUCTOS (catálogo demo — precios reales de la red) ═══════════ */
+const PRODUCTS = [
+  {id:'ich-501-solid', name:'ICH 501 SP Solid', brand:'ICH', type:'integral', price:130000, old:150000, img:'assets/img/ich-501-solid.png', tag:'Más vendido',
+   colors:[{n:'Negro',h:'#17171a'},{n:'Blanco',h:'#efede6'},{n:'Rojo',h:'#d41f12'},{n:'Fucsia',h:'#e6499b'}], sizes:['S','M','L','XL']},
+  {id:'ich-501-june', name:'ICH 501 SP June', brand:'ICH', type:'integral', price:130000, img:'assets/img/ich-501-june-fucsia.png',
+   colors:[{n:'Fucsia',h:'#e6499b'},{n:'Rojo',h:'#d41f12'}], sizes:['S','M','L']},
+  {id:'ich-501-ridavite', name:'ICH 501 SP Ridavite', brand:'ICH', type:'integral', price:130000, img:'assets/img/ich-501-ridavite.png',
+   colors:[{n:'Rojo',h:'#d41f12'},{n:'Morado',h:'#5b2d8c'}], sizes:['S','M','L','XL']},
+  {id:'shaft-549', name:'SHAFT 549 SP Solid', brand:'SHAFT', type:'integral', price:290000, old:320000, img:'assets/img/shaft-549-sp.png', tag:'Oferta',
+   colors:[{n:'Negro/Gris',h:'#3a3d45'},{n:'Negro/Fucsia',h:'#a3346f'}], sizes:['S','M','L','XL']},
+  {id:'shaft-560', name:'SHAFT 560 Evo Solid', brand:'SHAFT', type:'integral', price:420000, img:'assets/img/shaft-560-evo.png',
+   colors:[{n:'Negro/Plata',h:'#6b7078'},{n:'Chrome Gold',h:'#c9a227'}], sizes:['M','L','XL']},
+  {id:'mt-revenge-2', name:'MT REVENGE 2', brand:'MT', type:'integral', price:620000, img:'assets/img/mt-revenge-2.jpg', tag:'Premium',
+   colors:[{n:'Negro',h:'#17171a'}], sizes:['L','XL']},
+  {id:'shaft-542', name:'SHAFT 542 GT', brand:'SHAFT', type:'abatible', price:310000, img:'assets/img/shaft-542-gt.jpg',
+   colors:[{n:'Negro',h:'#17171a'}], sizes:['S','M','L','XL']},
+  {id:'ich-3130', name:'ICH 3130 Solid', brand:'ICH', type:'abatible', price:200000, img:'assets/img/ich-3130-abatible.png',
+   colors:[{n:'Negro',h:'#17171a'},{n:'Grafito',h:'#4a4a52'}], sizes:['S','M','L','XL']},
+  {id:'hro-3460', name:'HRO 3460 DV Airjet', brand:'HRO', type:'abatible', price:250000, img:'assets/img/hro-3460-airjet.jpg',
+   colors:[{n:'Negro',h:'#17171a'},{n:'Rojo',h:'#d41f12'}], sizes:['S','M','L','XL']},
+  {id:'ich-503', name:'ICH 503 SKP', brand:'ICH', type:'integral', price:170000, old:190000, img:'assets/img/ich-503-skp.png',
+   colors:[{n:'Blanco',h:'#efede6'},{n:'Negro',h:'#17171a'}], sizes:['S','M','L']},
+  {id:'hro-506', name:'HRO 506 SP1 Solid', brand:'HRO', type:'integral', price:250000, img:'assets/img/hro-506-sp1.png',
+   colors:[{n:'Negro/Morado',h:'#3f2b52'},{n:'Gris',h:'#9aa0a6'}], sizes:['S','M','L','XL']},
+  {id:'ich-102', name:'ICH 102 Solid', brand:'ICH', type:'abierto', price:150000, img:'assets/img/ich-102-abierto.png',
+   colors:[{n:'Negro',h:'#17171a'},{n:'Blanco',h:'#efede6'}], sizes:['S','M','L']},
+  {id:'tech-t10', name:'TECH T10 Solid', brand:'TECH', type:'abierto', price:95000, img:'assets/img/tech-t10.png',
+   colors:[{n:'Gris',h:'#9aa0a6'}], sizes:['S','M','L','XL']}
+];
+const BANKS = ['Bancolombia','Davivienda','BBVA','Banco de Bogotá','Banco Popular','Scotiabank Colpatria','Banco de Occidente','AV Villas','Banco Agrario','Banco Caja Social'];
+const fmt = n => new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n);
+const typeName = t => ({integral:'Integral',abatible:'Abatible',abierto:'Abierto'}[t]||t);
+
+/* ═══════════ ESTADO ═══════════ */
+let cart = [], filter = 'todos', selProduct = null;
+
+/* ═══════════ GRID ═══════════ */
+function renderGrid(){
+  const g = document.getElementById('grid');
+  const list = PRODUCTS.filter(p => filter==='todos' || p.type===filter);
+  g.innerHTML = list.map((p,i) => `
+    <div class="card p-4 flex flex-col reveal in" style="animation-delay:${i*40}ms">
+      ${p.tag ? `<span class="mono text-[.58rem] uppercase tracking-[.18em] px-2 py-1 self-start mb-3" style="background:${p.tag==='Más vendido'?'var(--red)':'var(--amber)'};color:${p.tag==='Más vendido'?'#fff':'#1a1400'}">${p.tag}</span>` : `<span class="h-6"></span>`}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full aspect-square object-contain mix-blend-lighten">
+      <p class="mono text-[.62rem] uppercase tracking-[.18em] mt-3" style="color:var(--red)">${p.brand} — ${typeName(p.type)}</p>
+      <p class="disp font-bold text-lg leading-tight mt-1">${p.name}</p>
+      <div class="flex items-baseline gap-2 mt-1.5">
+        ${p.old ? `<span class="mono text-[.62rem] line-through" style="color:var(--muted)">${fmt(p.old)}</span>` : ''}
+        <span class="disp font-black text-xl" style="color:var(--amber)">${fmt(p.price)}</span>
+      </div>
+      <button onclick="openProduct('${p.id}')" class="btn btn-ghost w-full mt-4 text-sm" style="padding:.6rem 1rem">Elegir talla · color</button>
+    </div>`).join('');
+}
+
+/* ═══════════ MODAL PRODUCTO ═══════════ */
+let curColor = null, curSize = null;
+function openProduct(id){
+  selProduct = PRODUCTS.find(p=>p.id===id); curColor = null; curSize = null;
+  const p = selProduct;
+  document.getElementById('productBody').innerHTML = `
+    <div>
+      <img src="${p.img}" alt="${p.name}" class="w-full aspect-square object-contain mix-blend-lighten border" style="border-color:var(--line)">
+    </div>
+    <div>
+      <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">${p.brand} — ${typeName(p.type)} · DOT</p>
+      <h3 class="disp font-black text-3xl mt-1">${p.name}</h3>
+      <div class="flex items-baseline gap-3 mt-2">
+        ${p.old ? `<span class="mono line-through" style="color:var(--muted)">${fmt(p.old)}</span>` : ''}
+        <span class="disp font-black text-4xl" style="color:var(--amber)">${fmt(p.price)}</span>
+      </div>
+      <p class="mt-4 text-sm leading-relaxed" style="color:var(--muted)">Casco ${typeName(p.type).toLowerCase()} certificado DOT. Tapizado desmontable, visor con protección UV y tallas disponibles en stock real.</p>
+
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mt-6 mb-2" style="color:var(--muted)">Color</p>
+      <div class="flex flex-wrap gap-2" id="colorChips"></div>
+
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mt-5 mb-2" style="color:var(--muted)">Talla</p>
+      <div class="flex flex-wrap gap-2" id="sizeChips"></div>
+
+      <button id="addBtn" onclick="addToCart()" class="btn btn-red w-full mt-7" disabled style="opacity:.4;cursor:not-allowed">Selecciona talla y color</button>
+      <div class="flex gap-2 mt-3">
+        <button onclick="openCheckout()" class="btn btn-ghost w-1/2 text-sm" style="padding:.7rem">Ver carrito</button>
+        <a href="https://wa.me/573159502925?text=Hola%2C%20quiero%20asesor%C3%ADa%20sobre%20el%20casco%20${encodeURIComponent(p.name)}" target="_blank" rel="noopener" class="btn btn-ghost w-1/2 text-sm" style="padding:.7rem">Preguntar</a>
+      </div>
+    </div>`;
+  document.getElementById('colorChips').innerHTML = p.colors.map(c =>
+    `<button class="chip flex items-center gap-1.5 ${curColor===c.n?'on':''}" onclick="pickColor('${c.n.replace(/'/g,"\\'")}')"><span class="w-3 h-3 rounded-full inline-block" style="background:${c.h};box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)"></span>${c.n}</button>`).join('');
+  document.getElementById('sizeChips').innerHTML = p.sizes.map(s =>
+    `<button class="chip ${curSize===s?'on':''}" onclick="pickSize('${s}')">${s}</button>`).join('');
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function pickColor(c){ curColor=c; document.querySelectorAll('#colorChips .chip').forEach((el,i)=>{el.classList.toggle('on', el.textContent.trim().endsWith(c)||el.innerText.includes(c))}); refreshAddBtn(); }
+function pickSize(s){ curSize=s; document.querySelectorAll('#sizeChips .chip').forEach(el=>el.classList.toggle('on', el.textContent.trim()===s)); refreshAddBtn(); }
+function refreshAddBtn(){
+  const b = document.getElementById('addBtn'); if(!b) return;
+  const ok = curColor && curSize;
+  b.disabled = !ok; b.style.opacity = ok?'1':'.4'; b.style.cursor = ok?'pointer':'not-allowed';
+  b.textContent = ok ? `Agregar al carrito — ${fmt(selProduct.price)}` : 'Selecciona talla y color';
+}
+function closeProduct(){ document.getElementById('productModal').classList.remove('open'); document.body.style.overflow=''; }
+function addToCart(){
+  if(!curColor || !curSize || !selProduct) return;
+  cart.push({id:selProduct.id, name:selProduct.name, brand:selProduct.brand, price:selProduct.price, img:selProduct.img, color:curColor, size:curSize, qty:1});
+  updateCartCount(); closeProduct(); toast('✓ Agregado al carrito');
+}
+function updateCartCount(){
+  const el = document.getElementById('cartCount');
+  el.textContent = cart.length; el.style.display = cart.length?'flex':'none';
+}
+
+/* ═══════════ CHECKOUT ═══════════ */
+let payMode = null, payBank = null, payCuotas = 3;
+function openCheckout(){
+  const body = document.getElementById('checkoutBody');
+  if(!cart.length){
+    body.innerHTML = `<div class="text-center py-14">
+      <p class="disp font-black text-4xl">Tu carrito está vacío</p>
+      <p class="mt-3" style="color:var(--muted)">Agrega un casco para probar el pago con PSE o ADDI.</p>
+      <button onclick="closeCheckout();document.getElementById('catalogo').scrollIntoView()" class="btn btn-red mt-7">Ver catálogo</button>
+    </div>`;
+  } else {
+    payMode = null; payBank = null; payCuotas = 3;
+    renderCheckoutStep1();
+  }
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function cartTotal(){ return cart.reduce((s,i)=>s+i.price,0); }
+function renderCheckoutStep1(){
+  const body = document.getElementById('checkoutBody');
+  body.innerHTML = `
+    <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">Paso 1 de 3 — Resumen</p>
+    <h3 class="disp font-black text-3xl mt-1">Tu pedido</h3>
+    <div class="mt-5 divide-y" style="border-color:var(--line)">
+      ${cart.map((it,i)=>`
+        <div class="py-4 flex items-center gap-4">
+          <img src="${it.img}" alt="" class="w-14 h-14 object-contain mix-blend-lighten">
+          <div class="flex-1">
+            <p class="disp font-bold">${it.name}</p>
+            <p class="mono text-[.62rem] uppercase tracking-[.12em] mt-0.5" style="color:var(--muted)">Talla ${it.size} · ${it.color}</p>
+          </div>
+          <p class="disp font-bold text-lg">${fmt(it.price)}</p>
+          <button onclick="removeItem(${i})" class="mono text-[.62rem] uppercase" style="color:var(--muted)">✕</button>
+        </div>`).join('')}
+    </div>
+    <div class="flex items-center justify-between mt-5 pt-4" style="border-top:1px solid var(--line)">
+      <p class="disp font-bold text-xl">Total</p>
+      <p class="disp font-black text-3xl" style="color:var(--amber)">${fmt(cartTotal())}</p>
+    </div>
+    <p class="mono text-[.62rem] uppercase tracking-[.14em] mt-2" style="color:var(--muted)">Envío a coordinar por WhatsApp · Entrega en Ibagué o a todo Colombia</p>
+    <button onclick="renderCheckoutStep2()" class="btn btn-red w-full mt-6">Continuar al pago</button>`;
+}
+function removeItem(i){ cart.splice(i,1); updateCartCount(); cart.length?renderCheckoutStep1():openCheckout(); }
+function renderCheckoutStep2(){
+  const body = document.getElementById('checkoutBody');
+  body.innerHTML = `
+    <p class="mono text-[.66rem] uppercase tracking-[.2em]" style="color:var(--red)">Paso 2 de 3 — Método de pago</p>
+    <h3 class="disp font-black text-3xl mt-1">¿Cómo quieres pagar?</h3>
+    <div class="grid sm:grid-cols-2 gap-3 mt-6">
+      <div class="pay-opt ${payMode==='pse'?'on':''}" onclick="payMode='pse';payBank=null;renderPayPanel()">
+        <p class="disp font-bold text-xl">PSE</p>
+        <p class="text-sm mt-1" style="color:var(--muted)">Débito desde cualquier banco de Colombia</p>
+      </div>
+      <div class="pay-opt ${payMode==='addi'?'on':''}" onclick="payMode='addi';renderPayPanel()">
+        <p class="disp font-bold text-xl">Crédito ADDI</p>
+        <p class="text-sm mt-1" style="color:var(--muted)">Paga a cuotas, sin tarjeta de crédito</p>
+      </div>
+    </div>
+    <div id="payPanel" class="mt-6"></div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="renderCheckoutStep1()" class="btn btn-ghost w-1/3 text-sm">← Resumen</button>
+      <button id="payBtn" onclick="renderCheckoutStep3()" class="btn btn-red flex-1" disabled style="opacity:.4;cursor:not-allowed">Pagar ${fmt(cartTotal())}</button>
+    </div>
+    <p class="mono text-[.6rem] uppercase tracking-[.14em] mt-4 text-center" style="color:var(--muted)">También aceptamos: tarjetas Visa · Mastercard · Amex · Nequi · Daviplata · Efectivo</p>`;
+  renderPayPanel();
+}
+function renderPayPanel(){
+  const panel = document.getElementById('payPanel'); if(!panel) return;
+  const btn = document.getElementById('payBtn');
+  /* preserva cédula/celular si el panel ya estaba renderizado (evita borrarlos al elegir cuotas) */
+  const docPrev = document.getElementById('addiDoc')?.value || '';
+  const phPrev = document.getElementById('addiPhone')?.value || '';
+  if(payMode==='pse'){
+    panel.innerHTML = `
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mb-3" style="color:var(--muted)">Selecciona tu banco</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${BANKS.map(b=>`<button class="bank ${payBank===b?'on':''}" onclick="payBank='${b}';renderPayPanel()">${b}</button>`).join('')}</div>`;
+    btn.disabled = !payBank; btn.style.opacity = payBank?'1':'.4'; btn.style.cursor = payBank?'pointer':'not-allowed';
+    btn.textContent = payBank ? `Pagar con ${payBank}` : 'Selecciona tu banco';
+  } else if(payMode==='addi'){
+    const cuota = Math.ceil(cartTotal()/payCuotas);
+    panel.innerHTML = `
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label>Cédula</label><input id="addiDoc" inputmode="numeric" maxlength="10" placeholder="1000000000" value="${docPrev}"></div>
+        <div><label>Celular</label><input id="addiPhone" inputmode="numeric" maxlength="10" placeholder="3000000000" value="${phPrev}"></div>
+      </div>
+      <p class="mono text-[.66rem] uppercase tracking-[.2em] mt-5 mb-2" style="color:var(--muted)">Cuotas</p>
+      <div class="grid grid-cols-5 gap-2">
+        ${[3,6,12,18,24].map(c=>`<button class="bank ${payCuotas===c?'on':''}" onclick="payCuotas=${c};renderPayPanel()">${c}</button>`).join('')}
+      </div>
+      <p class="mt-4 text-sm" style="color:var(--muted)">Desde <strong class="text-white">${fmt(Math.ceil(cartTotal()/payCuotas))}</strong> por cuota con ADDI · Aprobación 100% online</p>`;
+    btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor='pointer';
+    btn.textContent = `Solicitar crédito ADDI`;
+  } else {
+    panel.innerHTML = `<p class="mono text-[.66rem] uppercase tracking-[.14em] py-6 text-center" style="color:var(--muted)">Elige un método de pago para continuar</p>`;
+    btn.disabled = true; btn.style.opacity='.4';
+  }
+}
+function renderCheckoutStep3(){
+  const body = document.getElementById('checkoutBody');
+  const isAddi = payMode==='addi';
+  if(isAddi){
+    const doc = document.getElementById('addiDoc'), ph = document.getElementById('addiPhone');
+    if(!doc || !ph || doc.value.trim().length<6 || ph.value.trim().length<8){
+      toast('⚠ Verifica cédula y celular'); return;
+    }
+  }
+  body.innerHTML = `
+    <div class="py-14 text-center">
+      <div class="spin mx-auto"></div>
+      <p class="disp font-black text-2xl mt-6">${isAddi?'Verificando con ADDI…':'Conectando con tu banco…'}</p>
+      <p class="mt-2 text-sm" style="color:var(--muted)">${isAddi?'Solo toma unos segundos, 100% seguro.':'Pago seguro — no saldrás de esta página.'}</p>
+    </div>`;
+  setTimeout(()=>{
+    const order = 'CC-' + Math.floor(100000 + Math.random()*900000);
+    const cuota = Math.ceil(cartTotal()/payCuotas);
+    body.innerHTML = `
+      <div class="py-10 text-center">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none"><circle cx="36" cy="36" r="33" stroke="var(--red)" stroke-width="3"/><path class="tick" d="M22 37.5 32 47 51 27" stroke="var(--amber)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="disp font-black text-4xl mt-6">¡Pago ${isAddi?'aprobado':'exitoso'}!</h3>
+        <p class="mt-3 max-w-md mx-auto" style="color:var(--muted)">
+          ${isAddi
+            ? `Tu crédito ADDI fue aprobado. Pagas <strong class="text-white">${fmt(cuota)}</strong> por cuota durante <strong class="text-white">${payCuotas} meses</strong>.`
+            : `Recibimos tu pago por ${payBank}.`}
+        </p>
+        <p class="mono text-[.64rem] uppercase tracking-[.16em] mt-5" style="color:var(--muted)">Pedido ${order} · Total ${fmt(cartTotal())}</p>
+        <div class="max-w-md mx-auto mt-6 p-4 text-left text-sm" style="border:1px dashed var(--line2)">
+          <p class="disp font-bold uppercase tracking-wider">¿Qué sigue?</p>
+          <p class="mt-2" style="color:var(--muted)">Nuestro equipo recibe tu pedido al instante y te contacta por <strong class="text-white">WhatsApp</strong> para coordinar la entrega en Ibagué o el envío a tu ciudad.</p>
+        </div>
+        <button onclick="resetCheckout()" class="btn btn-red mt-8">Seguir comprando</button>
+      </div>`;
+    cart = []; updateCartCount();
+  }, 1900);
+}
+function resetCheckout(){
+  closeCheckout();
+  const body = document.getElementById('checkoutBody'); body.innerHTML='';
+}
+function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ═══════════ UI ═══════════ */
+function toast(msg){
+  const t = document.getElementById('toast'); t.innerHTML = `<span class="disp font-bold uppercase tracking-wider" style="color:var(--red)">✓</span> ${msg}`;
+  t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+document.querySelectorAll('#filters .filter-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#filters .filter-btn').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); filter = b.dataset.filter; renderGrid();
+}));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeProduct(); closeCheckout(); } });
+document.querySelectorAll('#productModal,#checkoutModal').forEach(m=>m.addEventListener('click', e=>{ if(e.target===m){ closeProduct(); closeCheckout(); } }));
+const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+renderGrid();
+</script>
+</body>
+</html>
